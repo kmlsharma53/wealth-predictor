@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Weather Predictor</h1>
+            <p>Get accurate forecasts powered by AI</p>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off">
+                <input type="text" id="interestsInput" placeholder="Your Passion / Likes (e.g., Food, History)..."
+                    autocomplete="off">
+                <button id="searchBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing weather patterns & city vibes...</p>
+            </div>
+
+            <div id="result" class="hidden">
+                <div class="weather-card">
+                    <div class="current-weather">
+                        <h2 id="cityName">City Name</h2>
+                        <div class="temp-container">
+                            <span id="temperature">--°C</span>
+                            <span id="weatherCondition">Condition</span>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="label">AQI</span>
+                            <span id="aqi" class="value">--</span>
+                        </div>
+                        <div class="detail-item full-width">
+                            <span class="label">Tomorrow's Forecast</span>
+                            <p id="tomorrowForecast" class="value">--</p>
+                        </div>
+                        <div class="detail-item full-width">
+                            <span class="label">Latest City Updates</span>
+                            <p id="cityUpdates" class="value">--</p>
+                        </div>
+                        <div class="detail-item full-width">
+                            <span class="label">Recommended for You</span>
+                            <p id="recommendations" class="value">--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="hidden">
+                <p id="errorMessage">Something went wrong. Please try again.</p>
+            </div>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
